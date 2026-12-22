@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id" class="tanpa-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dataset: PilahSampah</title>
+  <meta name="description" content="Foto yang dipakai model untuk belajar: jumlah per jenis, pembagian data, dan bobot tiap jenis." />
+  <meta name="theme-color" content="#f1f2ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=108" />
+</head>
+
+<body data-page="dataset">
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="PilahSampah, ke Beranda"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a>
+    <nav class="nav__tautan" aria-label="Halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html" aria-current="page">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+    <div class="nav__ujung">
+      <a class="tombol tombol--kecil" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba sekarang</span></span></a>
+      <button type="button" class="nav__menu" id="btn-nav-toggle" aria-expanded="false" aria-controls="navbar-mobile-menu" aria-label="Buka menu navigasi"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu-hp" id="navbar-mobile-menu" aria-label="Menu"><a href="index.html">Beranda</a><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+
+  <main id="isi" class="wadah">
+    <header class="kepala-halaman">
+      <div class="kepala-halaman__kiri" data-muncul>
+        <h1 class="judul-besar">Foto yang dipakai untuk belajar</h1>
+        <p class="pengantar">Model belajar dari dataset Garbage Classification V2. Setiap foto dicek dulu supaya tidak ada file rusak atau foto kembar, lalu dibagi untuk latihan, validasi, dan uji.</p>
+      </div>
+      <div class="aksi" data-muncul style="--tunda:0.08s">
+        <a class="tombol tombol--garis" href="https://www.kaggle.com/datasets/sumn2u/garbage-classification-v2" target="_blank" rel="noopener noreferrer"><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__teks">Buka di Kaggle</span></span></a>
+        <a class="tombol" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba dengan fotomu</span></span></a>
+      </div>
+    </header>
+
+    <section class="fakta" aria-label="Ringkasan dataset" data-muncul>
+      <article><span class="kpi-label">Foto setelah dicek</span><span id="ds-total" class="kpi-value">—</span><span class="kpi-note">Tanpa file rusak dan foto kembar</span></article>
+      <article><span class="kpi-label">Jenis sampah</span><span id="ds-classes" class="kpi-value">—</span><span class="kpi-note">Masukan model 224 × 224 piksel</span></article>
+      <article><span class="kpi-label">Untuk latihan</span><span id="ds-train" class="kpi-value">—</span><span class="kpi-note">Diperbanyak dengan augmentasi</span></article>
+      <article><span class="kpi-label">Untuk validasi dan uji</span><span id="ds-valtest" class="kpi-value">—</span><span class="kpi-note">Dibagi rata per jenis</span></article>
+    </section>
+
+    <div class="isi-halaman">
+      <section class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Jumlah foto per jenis</h2><p>Pakaian punya foto paling banyak, residu paling sedikit.</p></div>
+          <div class="model-pills" role="group" aria-label="Pilih bagian data">
+            <button type="button" class="model-pill is-active" data-dist-mode="total">Total</button>
+            <button type="button" class="model-pill" data-dist-mode="train">Latih</button>
+            <button type="button" class="model-pill" data-dist-mode="val">Validasi</button>
+            <button type="button" class="model-pill" data-dist-mode="test">Uji</button>
+            <button type="button" class="model-pill" data-dist-mode="stacked">Semua bagian</button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-wide"><canvas id="dataset-dist-chart" aria-label="Grafik batang jumlah foto per jenis"></canvas></div>
+      </section>
+
+      <section class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Bobot tiap jenis saat latihan</h2><p>Jenis yang fotonya sedikit diberi bobot lebih besar supaya tetap diperhatikan.</p></div>
+        </div>
+        <div class="chart-wrap chart-wrap-tall"><canvas id="class-weight-chart" aria-label="Grafik batang bobot tiap jenis"></canvas></div>
+      </section>
+
+      <section class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Rincian sepuluh jenis</h2><p>Garbage Classification V2</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th class="num">No</th>
+                <th>Jenis sampah</th>
+                <th class="num">Latih</th>
+                <th class="num">Validasi</th>
+                <th class="num">Uji</th>
+                <th class="num">Total</th>
+                <th class="num">Porsi</th>
+                <th class="num">Bobot</th>
+              </tr>
+            </thead>
+            <tbody id="dataset-table-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah kaki__baris">
+      <div class="kaki__identitas"><a class="logo" href="index.html"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a><span>Proyek UAP Praktikum Machine Learning</span></div>
+      <nav class="kaki__tautan" aria-label="Tautan halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="js/waste-data.js?v=8"></script>
+  <script defer src="js/evaluation.js?v=27"></script>
+  <script defer src="js/tampilan.js?v=2"></script>
+  <script defer src="js/main.js?v=43"></script>
+</body>
+
+</html>

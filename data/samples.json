@@ -1,0 +1,82 @@
+[
+ {
+  "file": "samples/battery_1.jpg",
+  "label": "battery"
+ },
+ {
+  "file": "samples/battery_2.jpg",
+  "label": "battery"
+ },
+ {
+  "file": "samples/biological_1.jpg",
+  "label": "biological"
+ },
+ {
+  "file": "samples/biological_2.jpg",
+  "label": "biological"
+ },
+ {
+  "file": "samples/cardboard_1.jpg",
+  "label": "cardboard"
+ },
+ {
+  "file": "samples/cardboard_2.jpg",
+  "label": "cardboard"
+ },
+ {
+  "file": "samples/clothes_1.jpg",
+  "label": "clothes"
+ },
+ {
+  "file": "samples/clothes_2.jpg",
+  "label": "clothes"
+ },
+ {
+  "file": "samples/glass_1.jpg",
+  "label": "glass"
+ },
+ {
+  "file": "samples/glass_2.jpg",
+  "label": "glass"
+ },
+ {
+  "file": "samples/metal_1.jpg",
+  "label": "metal"
+ },
+ {
+  "file": "samples/metal_2.jpg",
+  "label": "metal"
+ },
+ {
+  "file": "samples/paper_1.jpg",
+  "label": "paper"
+ },
+ {
+  "file": "samples/paper_2.jpg",
+  "label": "paper"
+ },
+ {
+  "file": "samples/plastic_1.jpg",
+  "label": "plastic"
+ },
+ {
+  "file": "samples/plastic_2.jpg",
+  "label": "plastic"
+ },
+ {
+  "file": "samples/shoes_1.jpg",
+  "label": "shoes"
+ },
+ {
+  "file": "samples/shoes_2.jpg",
+  "label": "shoes"
+ },
+ {
+  "file": "samples/trash_1.jpg",
+  "label": "trash"
+ },
+ {
+  "file": "samples/trash_2.jpg",
+  "label": "trash"
+ }
+]

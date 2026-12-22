@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id" class="tanpa-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PilahSampah: tong mana untuk sampahmu?</title>
+  <meta name="description" content="Foto sampahnya, lalu model menebak jenisnya dari sepuluh kategori dan menunjukkan tong yang tepat. Berjalan di browser." />
+  <meta name="theme-color" content="#f1f2ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=108" />
+  <link rel="preload" as="image" href="samples/plastic_1.jpg" />
+</head>
+
+<body data-page="beranda">
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+
+  <div class="pembuka" id="pembuka" aria-hidden="true">
+    <div class="pembuka__kotak">
+      <i class="titik"></i><i class="titik"></i><i class="titik"></i><i class="titik"></i>
+      <span class="logo__tanda"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <span class="pembuka__angka">000 %</span>
+  </div>
+
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="PilahSampah, ke Beranda"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a>
+    <nav class="nav__tautan" aria-label="Halaman">
+      <a href="klasifikasi.html">Klasifikasi</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="evaluasi.html">Evaluasi</a>
+      <a href="panduan.html">Panduan</a>
+    </nav>
+    <div class="nav__ujung">
+      <a class="tombol tombol--kecil" href="klasifikasi.html">
+        <span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span>
+        <span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba sekarang</span></span>
+      </a>
+      <button type="button" class="nav__menu" id="btn-nav-toggle" aria-expanded="false" aria-controls="navbar-mobile-menu" aria-label="Buka menu navigasi"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu-hp" id="navbar-mobile-menu" aria-label="Menu">
+    <a href="klasifikasi.html">Klasifikasi</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="evaluasi.html">Evaluasi</a>
+    <a href="panduan.html">Panduan</a>
+  </nav>
+
+  <main id="isi">
+    <!-- Hero -->
+    <section class="hero wadah">
+      <div class="hero__kepala">
+        <h1 class="hero__judul judul-besar">
+          <span class="sr-only">Tong mana untuk sampahmu?</span>
+          <span class="baris" aria-hidden="true">Tong mana untuk</span>
+          <span class="baris" aria-hidden="true">
+            <span class="chip-putar" data-putar>
+              <span class="chip-putar__foto"><span class="chip-putar__rol"><img src="samples/plastic_1.jpg" alt="" /><img src="samples/cardboard_1.jpg" alt="" /><img src="samples/battery_1.jpg" alt="" /><img src="samples/biological_1.jpg" alt="" /></span></span>
+              <span class="chip-putar__kata"><span class="chip-putar__kata-rol"><span data-warna="#f0b43c" data-teks="#121614">botol plastik</span><span data-warna="#2f78c4" data-teks="#ffffff">kardus bekas</span><span data-warna="#d9503f" data-teks="#ffffff">baterai bekas</span><span data-warna="#1f7a4f" data-teks="#ffffff">sisa sayur</span></span></span>
+            </span>?
+          </span>
+        </h1>
+        <div class="hero__kanan">
+          <p class="pengantar">Foto sampahnya, lalu model menebak jenisnya dari sepuluh kategori. Kamu langsung tahu tong yang tepat dan bagian foto yang jadi dasar tebakannya.</p>
+          <div class="aksi">
+            <a class="tombol" href="klasifikasi.html">
+              <span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span>
+              <span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba dengan fotomu</span></span>
+            </a>
+            <a class="tombol tombol--garis" href="#cara-kerja"><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__teks">Lihat cara kerjanya</span></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panggung hero__panggung" data-muncul>
+        <p class="catatan hero__catatan" aria-hidden="true">yang merah, itu yang paling diperhatikan model</p>
+        <svg class="hero__panah-tangan" viewBox="0 0 130 110" fill="none" aria-hidden="true"><path d="M8 6C20 48 52 84 116 94" stroke="#121614" stroke-width="2.6" stroke-linecap="round" /><path d="M100 82l17 12-19 8" stroke="#121614" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <p class="catatan hero__catatan-2" aria-hidden="true">jalan di browser, fotomu tidak dikirim ke mana-mana</p>
+
+        <!-- contoh hasil nyata: prediksi gabungan untuk samples/plastic_1.jpg -->
+        <div class="jendela" data-demo role="img" aria-label="Contoh layar klasifikasi: foto botol sampo ditebak plastik dengan keyakinan 92,4 persen dan masuk tong kuning.">
+          <div class="jendela__bilah" aria-hidden="true">
+            <span class="logo"><span class="logo__tanda"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</span>
+            <span class="segmen"><span class="is-aktif">Gabungan</span><span>EfficientNetB0</span><span>MobileNetV2</span></span>
+            <span class="pil-terang">Unggah foto</span>
+          </div>
+          <div class="jendela__isi" aria-hidden="true">
+            <div>
+              <div class="jendela__foto">
+                <img src="samples/plastic_1.jpg" alt="" width="384" height="384" />
+                <img class="jendela__cam" src="img/cam-plastik.webp" alt="" width="384" height="384" />
+                <span class="jendela__pindai"></span>
+              </div>
+              <div class="jendela__kontrol"><span class="sakelar"></span>Peta fokus<span class="geser"></span><small>60%</small></div>
+            </div>
+            <div class="panel-mini">
+              <span class="label-kecil">Hasil klasifikasi</span>
+              <div class="hasil-atas"><strong>Plastik</strong><strong class="skor">92.4%</strong></div>
+              <div class="status"><span class="chip-tong">Masuk tong kuning</span><span class="cocok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>Cocok dengan label aslinya</span></div>
+              <span class="label-kecil">Lima tebakan teratas</span>
+              <div class="batang-list">
+                <div class="batang batang--utama" style="--p:0.924;--i:0"><div class="batang__atas"><span>Plastik</span><b>92.4%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                <div class="batang" style="--p:0.057;--i:1"><div class="batang__atas"><span>Kaca dan beling</span><b>5.7%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                <div class="batang" style="--p:0.009;--i:2"><div class="batang__atas"><span>Logam dan kaleng</span><b>0.9%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                <div class="batang" style="--p:0.004;--i:3"><div class="batang__atas"><span>Baterai bekas</span><b>0.4%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                <div class="batang" style="--p:0.002;--i:4"><div class="batang__atas"><span>Kertas</span><b>0.2%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+              </div>
+              <div class="tip-mini"><span class="label-kecil">Sebelum dibuang</span>Kosongkan isi botol, bilas singkat, lalu keringkan agar tidak berjamur.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pernyataan -->
+    <section class="pernyataan wadah" aria-label="Ringkasan hasil uji">
+      <p data-nyala>PilahSampah belajar dari <span data-metric="dataset.cleaning.final_images" data-format="ribu">—</span> foto sampah rumah tangga. Saat diuji dengan <span data-metric="dataset.split.test" data-format="ribu">—</span> foto yang belum pernah dilihatnya, tebakannya tepat untuk <span data-metric="models.ensemble.accuracy" data-format="persen">—</span> foto.</p>
+    </section>
+
+    <!-- Cara kerja -->
+    <section class="cara wadah" id="cara-kerja" aria-labelledby="judul-cara">
+      <h2 class="judul-2" id="judul-cara" data-muncul>Tiga langkah dari foto sampai tong</h2>
+      <div class="cara__isi" data-langkah>
+        <div class="langkah-daftar" role="tablist" aria-label="Langkah">
+          <button type="button" class="langkah" role="tab" id="tab-langkah-1" aria-controls="panel-langkah-1"><span class="langkah__atas"><span class="langkah__no">1/3</span><span class="langkah__judul">Ambil atau unggah foto</span></span><span class="langkah__isi">Pakai kamera, unggah dari galeri, atau pilih salah satu dari 20 foto contoh.</span></button>
+          <button type="button" class="langkah" role="tab" id="tab-langkah-2" aria-controls="panel-langkah-2"><span class="langkah__atas"><span class="langkah__no">2/3</span><span class="langkah__judul">Model menebak jenisnya</span></span><span class="langkah__isi">Dua model menebak, lalu jawabannya digabung. Peta fokus menunjukkan bagian foto yang paling diperhatikan.</span></button>
+          <button type="button" class="langkah" role="tab" id="tab-langkah-3" aria-controls="panel-langkah-3"><span class="langkah__atas"><span class="langkah__no">3/3</span><span class="langkah__judul">Buang ke tong yang tepat</span></span><span class="langkah__isi">Setiap jenis punya tong dan cara penanganan sendiri. Baterai, misalnya, harus dipisah.</span></button>
+        </div>
+        <div class="panggung cara__panggung">
+          <span class="lapisan-warna lapisan-warna--1" aria-hidden="true"></span>
+          <span class="lapisan-warna lapisan-warna--2" aria-hidden="true"></span>
+          <span class="lapisan-warna lapisan-warna--3" aria-hidden="true"></span>
+          <div class="panel-langkah" role="tabpanel" id="panel-langkah-1" aria-labelledby="tab-langkah-1">
+            <div class="kotak-putih kotak-unggah">
+              <div class="kotak-unggah__area">
+                <span class="ikon-bulat" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m17 8-5-5-5 5" /><path d="M12 3v12" /></svg></span>
+                <b>Tarik foto sampah ke sini</b>
+                <small>JPG atau PNG. Fotonya diproses di browser kamu.</small>
+              </div>
+              <div class="aksi aksi--kecil"><span class="pil-kecil">Pilih dari galeri</span><span class="pil-kecil pil-kecil--garis">Buka kamera</span></div>
+            </div>
+            <p class="label-tebal">atau coba foto contoh</p>
+            <div class="contoh-baris">
+              <img src="samples/battery_1.jpg" alt="Contoh baterai" loading="lazy" />
+              <img src="samples/cardboard_1.jpg" alt="Contoh kardus" loading="lazy" />
+              <img src="samples/glass_1.jpg" alt="Contoh kaca" loading="lazy" />
+              <img src="samples/shoes_1.jpg" alt="Contoh sepatu" loading="lazy" />
+              <img src="samples/trash_1.jpg" alt="Contoh residu" loading="lazy" />
+            </div>
+          </div>
+          <div class="panel-langkah" role="tabpanel" id="panel-langkah-2" aria-labelledby="tab-langkah-2">
+            <div class="panel-gelap">
+              <div>
+                <span class="label-kecil">Peta fokus</span>
+                <div class="jendela__foto foto-panel"><img src="samples/plastic_1.jpg" alt="Botol sampo plastik dengan peta fokus model" loading="lazy" /><img class="jendela__cam jendela__cam--tampil" src="img/cam-plastik.webp" alt="" loading="lazy" /></div>
+                <div class="skala-cam"></div>
+                <div><span>kurang diperhatikan</span><span>paling diperhatikan</span></div>
+              </div>
+              <div class="tebakan-model">
+                <span class="label-kecil">Tebakan tiap model</span>
+                <strong class="judul-panel">Plastik</strong>
+                <div class="batang-list">
+                  <div class="batang batang--mob" style="--p:0.889"><div class="batang__atas"><span>MobileNetV2</span><b>88.9%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                  <div class="batang batang--eff" style="--p:0.959"><div class="batang__atas"><span>EfficientNetB0</span><b>95.9%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                  <div class="batang batang--utama" style="--p:0.924"><div class="batang__atas"><span>Gabungan</span><b>92.4%</b></div><div class="batang__jalur"><span class="batang__isi"></span></div></div>
+                </div>
+                <span class="label-kecil">Yang dipakai di web adalah gabungan keduanya.</span>
+              </div>
+            </div>
+          </div>
+          <div class="panel-langkah" role="tabpanel" id="panel-langkah-3" aria-labelledby="tab-langkah-3">
+            <div class="kotak-putih kartu-tip">
+              <img src="img/tong/daurulang.jpg" alt="Botol plastik, kaleng, dan stoples kaca" loading="lazy" width="640" height="800" />
+              <div class="kartu-tip__isi">
+                <span class="chip-tong">Tong kuning</span>
+                <strong class="judul-panel">Plastik</strong>
+                <span class="kartu-tip__sub">Bisa didaur ulang. Sebelum dibuang:</span>
+                <ul class="daftar-cek">
+                  <li>Kosongkan isi botol, bilas singkat, lalu keringkan agar tidak berjamur.</li>
+                  <li>Remukkan botol. Pisahkan label dan tutup bila bank sampah memintanya.</li>
+                  <li>Cek kode resin di bawah botol: 1, 2, dan 5 paling mudah diterima.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lima tong -->
+    <section class="tong" id="lima-tong" aria-labelledby="judul-tong">
+      <div class="wadah">
+        <div class="tong__kepala">
+          <h2 class="judul-2 judul-sempit" id="judul-tong" data-muncul>Ke mana sepuluh jenis sampah ini dibuang</h2>
+          <p class="pengantar" data-muncul>Model mengenali sepuluh jenis sampah. Semuanya masuk ke lima tong dan satu kotak donasi. Arahkan kursor ke kartu untuk melihat lebih dekat.</p>
+        </div>
+        <div class="tong__grid">
+          <a class="kartu-tong kartu-tong--hijau" href="panduan.html?filter=organik" data-muncul>
+            <span class="kartu-tong__foto"><img src="img/tong/organik.jpg" alt="Kulit pisang dan bonggol apel" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong hijau</span><span class="kartu-tong__sub">Organik</span><span class="kartu-tong__ket">Sisa makanan, kulit buah, dan daun. Bisa diolah jadi kompos.</span><span class="kartu-tong__jml">1 dari 10 jenis</span></span>
+          </a>
+          <a class="kartu-tong kartu-tong--biru" href="panduan.html?filter=daur-ulang" data-muncul style="--tunda:0.06s">
+            <span class="kartu-tong__foto"><img src="img/tong/kertas.jpg" alt="Kardus terlipat dan koran" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong biru</span><span class="kartu-tong__sub">Kertas dan kardus</span><span class="kartu-tong__ket">Yang kering dan bersih. Lipat kardus supaya tidak makan tempat.</span><span class="kartu-tong__jml">2 dari 10 jenis</span></span>
+          </a>
+          <a class="kartu-tong kartu-tong--kuning" href="panduan.html?filter=daur-ulang" data-muncul style="--tunda:0.12s">
+            <span class="kartu-tong__foto"><img src="img/tong/daurulang.jpg" alt="Botol plastik, kaleng, dan stoples kaca" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong kuning</span><span class="kartu-tong__sub">Plastik, kaca, logam</span><span class="kartu-tong__ket">Bilas dulu sebelum dibuang. Lepas tutup dan label bila bisa.</span><span class="kartu-tong__jml">3 dari 10 jenis</span></span>
+          </a>
+          <a class="kartu-tong kartu-tong--merah" href="panduan.html?filter=b3" data-muncul style="--tunda:0.18s">
+            <span class="kartu-tong__foto"><img src="img/tong/b3.jpg" alt="Baterai bekas" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong merah</span><span class="kartu-tong__sub">Bahan berbahaya</span><span class="kartu-tong__ket">Baterai dan barang beracun. Jangan dicampur sampah lain.</span><span class="kartu-tong__jml">1 dari 10 jenis</span></span>
+          </a>
+          <a class="kartu-tong kartu-tong--abu" href="panduan.html?filter=residu" data-muncul style="--tunda:0.24s">
+            <span class="kartu-tong__foto"><img src="img/tong/residu.jpg" alt="Bungkus makanan dan wadah styrofoam" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong abu-abu</span><span class="kartu-tong__sub">Residu</span><span class="kartu-tong__ket">Yang tidak bisa didaur ulang, seperti bungkus berlapis foil.</span><span class="kartu-tong__jml">1 dari 10 jenis</span></span>
+          </a>
+          <a class="kartu-tong kartu-tong--donasi" href="panduan.html?filter=tekstil" data-muncul style="--tunda:0.3s">
+            <span class="kartu-tong__foto"><img src="img/tong/donasi.jpg" alt="Kemeja denim terlipat dan sepatu kanvas" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__isi"><span class="kartu-tong__judul">Kotak donasi</span><span class="kartu-tong__sub">Pakaian dan sepatu</span><span class="kartu-tong__ket">Yang masih layak pakai lebih baik disumbangkan, bukan dibuang.</span><span class="kartu-tong__jml">2 dari 10 jenis</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hasil uji -->
+    <section class="pita-gelap" id="hasil-uji" aria-labelledby="judul-uji">
+      <div class="wadah">
+        <div class="uji__atas">
+          <div data-muncul>
+            <h2 class="judul-2" id="judul-uji">Seberapa sering tebakannya benar</h2>
+            <p class="pengantar">Ketiganya diuji dengan <span data-metric="dataset.split.test" data-format="ribu">—</span> foto yang tidak dipakai saat belajar. Skala batang dimulai dari 85% supaya selisihnya terlihat.</p>
+            <div class="aksi aksi--atas">
+              <a class="tombol tombol--terang" href="evaluasi.html"><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__teks">Lihat evaluasi lengkap</span></span></a>
+            </div>
+          </div>
+          <div class="meter-list">
+            <div class="meter">
+              <span class="meter__nama">MobileNetV2</span>
+              <span class="meter__nilai" data-metric="models.mobilenetv2.accuracy" data-format="persen">—</span>
+              <span class="meter__ket">Model ringan. <span data-metric="models.mobilenetv2.tfjs_size_mb" data-format="mb">—</span>, <span data-metric="models.mobilenetv2.ms_per_image" data-format="ms">—</span> per foto.</span>
+              <span class="meter__jalur"><span class="meter__isi" data-meter="models.mobilenetv2.accuracy"></span></span>
+            </div>
+            <div class="meter meter--biru">
+              <span class="meter__nama">EfficientNetB0</span>
+              <span class="meter__nilai" data-metric="models.efficientnetb0.accuracy" data-format="persen">—</span>
+              <span class="meter__ket">Lebih teliti. <span data-metric="models.efficientnetb0.tfjs_size_mb" data-format="mb">—</span>, <span data-metric="models.efficientnetb0.ms_per_image" data-format="ms">—</span> per foto.</span>
+              <span class="meter__jalur"><span class="meter__isi" data-meter="models.efficientnetb0.accuracy"></span></span>
+            </div>
+            <div class="meter meter--utama">
+              <span class="meter__nama">Gabungan</span>
+              <span class="meter__nilai" data-metric="models.ensemble.accuracy" data-format="persen">—</span>
+              <span class="meter__ket">Gabungan keduanya, dipakai di web. <span data-metric="models.ensemble.ms_per_image" data-format="ms">—</span> per foto.</span>
+              <span class="meter__jalur"><span class="meter__isi" data-meter="models.ensemble.accuracy"></span></span>
+            </div>
+            <div class="meter-skala" aria-hidden="true"><span>85%</span><span>100%</span></div>
+          </div>
+        </div>
+        <div class="tertukar" data-muncul>
+          <h3>Yang paling sering tertukar</h3>
+          <div class="tertukar__grid" data-tertukar></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ajakan -->
+    <section class="ajakan wadah">
+      <div class="ajakan__kartu" data-muncul>
+        <span class="potong potong--1"></span><span class="potong potong--2"></span><span class="potong potong--3"></span><span class="potong potong--4"></span>
+        <div class="ajakan__isi">
+          <h2 class="judul-2">Coba dengan sampah di sekitarmu</h2>
+          <p class="pengantar">Botol, kardus, baterai, atau sisa makanan. Ambil fotonya dan lihat tong mana yang cocok.</p>
+          <div class="aksi">
+            <a class="tombol tombol--di-kuning" href="klasifikasi.html">
+              <span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span>
+              <span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Buka klasifikasi</span></span>
+            </a>
+            <a class="tombol tombol--garis" href="panduan.html"><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__teks">Baca panduan</span></span></a>
+          </div>
+        </div>
+        <div class="tumpuk" aria-hidden="true">
+          <img src="img/tong/organik.jpg" alt="" loading="lazy" />
+          <img src="img/tong/b3.jpg" alt="" loading="lazy" />
+          <img src="img/tong/daurulang.jpg" alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah kaki__baris">
+      <div class="kaki__identitas"><a class="logo" href="index.html"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a><span>Proyek UAP Praktikum Machine Learning</span></div>
+      <nav class="kaki__tautan" aria-label="Tautan halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+    </div>
+  </footer>
+
+  <script defer src="js/waste-data.js?v=8"></script>
+  <script defer src="js/tampilan.js?v=2"></script>
+  <script defer src="js/main.js?v=43"></script>
+</body>
+
+</html>
