@@ -1,5 +1,9 @@
 # PilahSampah: Klasifikasi Sampah dari Foto
 
+| Nama | NIM | Tugas |
+|---|---|---|
+| Paulus Leo Martin | 202310370311189 | UAP Praktikum Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang |
+
 PilahSampah adalah website untuk menebak jenis sampah rumah tangga dari sebuah foto, lalu memberi tahu **tong mana yang tepat** dan **cara membuangnya**. Model CNN (transfer learning MobileNetV2 dan EfficientNetB0) dijalankan langsung di browser dengan **TensorFlow.js**, jadi foto tidak dikirim ke server mana pun.
 
 Model gabungan (ensemble) mencapai **akurasi 93.69%** dan **F1-macro 93.10%** pada 1.839 foto uji yang tidak pernah dipakai saat pelatihan.
@@ -323,4 +327,4 @@ Model Keras asli (`models/*.keras`, Keras 3.15.1) disertakan untuk evaluasi ulan
 
 ---
 
-Dibuat oleh [paulusleo](https://github.com/paulusleo) untuk UAP Praktikum Machine Learning.
+Dibuat oleh **Paulus Leo Martin** (NIM 202310370311189, GitHub [paulusleo](https://github.com/paulusleo)) untuk UAP Praktikum Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang.
