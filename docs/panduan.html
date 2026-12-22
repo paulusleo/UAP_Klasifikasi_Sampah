@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id" class="tanpa-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Panduan: PilahSampah</title>
+  <meta name="description" content="Sepuluh jenis sampah yang dikenali model, tong tujuannya, dan cara membuangnya." />
+  <meta name="theme-color" content="#f1f2ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=108" />
+</head>
+
+<body data-page="guide">
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="PilahSampah, ke Beranda"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a>
+    <nav class="nav__tautan" aria-label="Halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html" aria-current="page">Panduan</a></nav>
+    <div class="nav__ujung">
+      <a class="tombol tombol--kecil" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba sekarang</span></span></a>
+      <button type="button" class="nav__menu" id="btn-nav-toggle" aria-expanded="false" aria-controls="navbar-mobile-menu" aria-label="Buka menu navigasi"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu-hp" id="navbar-mobile-menu" aria-label="Menu"><a href="index.html">Beranda</a><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+
+  <main id="isi" class="wadah">
+    <header class="kepala-halaman">
+      <div class="kepala-halaman__kiri" data-muncul>
+        <h1 class="judul-besar">Ke mana sampah ini dibuang</h1>
+        <p class="pengantar">Sepuluh jenis sampah yang dikenali model, lengkap dengan tong tujuannya dan cara membuangnya. Pilih kelompok di bawah untuk menyaring.</p>
+      </div>
+      <div class="aksi" data-muncul style="--tunda:0.08s">
+        <a class="tombol" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba dengan fotomu</span></span></a>
+      </div>
+    </header>
+
+    <div class="filter-bar" role="group" aria-label="Saring menurut tong" data-muncul>
+      <button type="button" class="filter-chip is-active" data-guide-filter="all">Semua (10)</button>
+      <button type="button" class="filter-chip" data-guide-filter="daur-ulang">Daur ulang (5)</button>
+      <button type="button" class="filter-chip" data-guide-filter="organik">Organik (1)</button>
+      <button type="button" class="filter-chip" data-guide-filter="tekstil">Pakaian dan sepatu (2)</button>
+      <button type="button" class="filter-chip" data-guide-filter="b3">Bahan berbahaya (1)</button>
+      <button type="button" class="filter-chip" data-guide-filter="residu">Residu (1)</button>
+    </div>
+    <section id="guide-grid" class="guide-grid" aria-label="Daftar jenis sampah"></section>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah kaki__baris">
+      <div class="kaki__identitas"><a class="logo" href="index.html"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a><span>Proyek UAP Praktikum Machine Learning</span></div>
+      <nav class="kaki__tautan" aria-label="Tautan halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+    </div>
+  </footer>
+
+  <script defer src="js/waste-data.js?v=8"></script>
+  <script defer src="js/tampilan.js?v=2"></script>
+  <script defer src="js/main.js?v=43"></script>
+</body>
+
+</html>

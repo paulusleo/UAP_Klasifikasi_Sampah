@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" class="tanpa-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evaluasi: PilahSampah</title>
+  <meta name="description" content="Hasil uji enam percobaan model, kurva pelatihan, skor tiap jenis, dan jenis yang paling sering tertukar." />
+  <meta name="theme-color" content="#f1f2ee" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=108" />
+</head>
+
+<body data-page="evaluate">
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+  <header class="nav">
+    <a class="logo" href="index.html" aria-label="PilahSampah, ke Beranda"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a>
+    <nav class="nav__tautan" aria-label="Halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html" aria-current="page">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+    <div class="nav__ujung">
+      <a class="tombol tombol--kecil" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba sekarang</span></span></a>
+      <button type="button" class="nav__menu" id="btn-nav-toggle" aria-expanded="false" aria-controls="navbar-mobile-menu" aria-label="Buka menu navigasi"><span></span></button>
+    </div>
+  </header>
+  <nav class="menu-hp" id="navbar-mobile-menu" aria-label="Menu"><a href="index.html">Beranda</a><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+
+  <main id="isi" class="wadah">
+    <header class="kepala-halaman">
+      <div class="kepala-halaman__kiri" data-muncul>
+        <h1 class="judul-besar">Seberapa bagus modelnya</h1>
+        <p class="pengantar">Enam percobaan diuji dengan foto yang tidak dipakai saat belajar. Di sini kamu bisa membandingkan akurasinya, melihat kurva pelatihan, dan jenis yang paling sering tertukar.</p>
+      </div>
+      <div class="aksi" data-muncul style="--tunda:0.08s">
+        <a class="tombol tombol--garis" href="dataset.html"><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__teks">Lihat dataset</span></span></a>
+        <a class="tombol" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Uji modelnya</span></span></a>
+      </div>
+    </header>
+
+    <section class="fakta" aria-label="Ringkasan hasil uji" data-muncul>
+      <article><span class="kpi-label">Akurasi terbaik</span><span id="stat-best-acc" class="kpi-value">—</span><span class="kpi-note">Gabungan MobileNetV2 dan EfficientNetB0</span></article>
+      <article><span class="kpi-label">Skor F1 rata-rata</span><span id="stat-best-f1" class="kpi-value">—</span><span class="kpi-note">F1 menggabungkan ketepatan dan kelengkapan tebakan</span></article>
+      <article><span class="kpi-label">Foto dalam dataset</span><span id="stat-dataset-size" class="kpi-value">—</span><span class="kpi-note"><span data-metric="dataset.split.test" data-format="ribu">—</span> di antaranya dipakai untuk uji</span></article>
+      <article><span class="kpi-label">Naik dari CNN biasa</span><span class="kpi-value" data-selisih="models.ensemble.accuracy|scenarios.0.accuracy">—</span><span class="kpi-note">Dari <span data-metric="scenarios.0.accuracy" data-format="persen">—</span> ke <span data-metric="models.ensemble.accuracy" data-format="persen">—</span></span></article>
+    </section>
+
+    <div class="isi-halaman">
+      <section id="sec-skenario" class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Enam percobaan</h2><p>Diuji dengan <span data-metric="dataset.split.test" data-format="ribu">—</span> foto. Yang dipakai di web ditandai.</p></div>
+        </div>
+        <div class="table-scroll">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th class="num">No</th>
+                <th>Percobaan</th>
+                <th class="num">F1 validasi</th>
+                <th class="num">Akurasi uji</th>
+                <th class="num">Presisi</th>
+                <th class="num">Recall</th>
+                <th class="num">F1 uji</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="scenarios-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sec-kurva" class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Kurva pelatihan</h2><p>Perubahan akurasi dan loss di setiap epoch.</p></div>
+          <div class="model-pills" role="group" aria-label="Pilih ukuran kurva">
+            <button type="button" class="model-pill is-active" data-train-metric="accuracy">Akurasi</button>
+            <button type="button" class="model-pill" data-train-metric="loss">Loss</button>
+          </div>
+        </div>
+        <div class="chart-wrap chart-wrap-wide"><canvas id="training-chart" aria-label="Grafik kurva pelatihan per epoch"></canvas></div>
+      </section>
+
+      <section id="sec-perkelas" class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Skor F1 tiap jenis</h2><p>MobileNetV2, EfficientNetB0, dan gabungannya.</p></div>
+        </div>
+        <div class="chart-wrap chart-wrap-wide"><canvas id="per-class-chart" aria-label="Grafik skor F1 tiap jenis sampah"></canvas></div>
+      </section>
+
+      <section id="sec-matriks" class="kartu-data" data-muncul>
+        <div class="kartu-data__kepala">
+          <div><h2>Matriks kebingungan</h2><p>Baris adalah label asli, kolom adalah tebakan model.</p></div>
+          <div class="model-pills" role="group" aria-label="Pilih model untuk matriks">
+            <button type="button" class="model-pill is-active" data-cm-model="ensemble">Gabungan</button>
+            <button type="button" class="model-pill" data-cm-model="efficientnetb0">EfficientNetB0</button>
+            <button type="button" class="model-pill" data-cm-model="mobilenetv2">MobileNetV2</button>
+          </div>
+        </div>
+        <div class="cm-layout">
+          <div>
+            <div id="cm-table-container" class="table-scroll"></div>
+            <div id="cm-readout" class="cm-readout">Arahkan kursor ke sel matriks untuk melihat detailnya.</div>
+          </div>
+          <div class="insight-stack">
+            <div class="insight-box">
+              <span class="insight-title">Lima pasangan yang paling sering tertukar</span>
+              <ul id="top-confusions-list" class="confusion-list"></ul>
+            </div>
+            <div class="insight-box">
+              <span class="insight-title">Seberapa sering kedua model sepakat</span>
+              <div id="agreement-bar" class="agreement-bar"></div>
+              <div id="agreement-legend" class="agreement-legend"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah kaki__baris">
+      <div class="kaki__identitas"><a class="logo" href="index.html"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a><span>Proyek UAP Praktikum Machine Learning</span></div>
+      <nav class="kaki__tautan" aria-label="Tautan halaman"><a href="klasifikasi.html">Klasifikasi</a><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="js/waste-data.js?v=8"></script>
+  <script defer src="js/evaluation.js?v=27"></script>
+  <script defer src="js/tampilan.js?v=2"></script>
+  <script defer src="js/main.js?v=43"></script>
+</body>
+
+</html>

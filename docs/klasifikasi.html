@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id" class="tanpa-js">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Klasifikasi: PilahSampah</title>
+  <meta name="description" content="Unggah atau potret foto sampah, lalu lihat jenisnya, tong yang tepat, dan bagian foto yang diperhatikan model." />
+  <meta name="theme-color" content="#121815" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/styles.css?v=108" />
+</head>
+
+<body data-page="classify">
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+
+  <header class="app-bilah">
+    <a class="app-kembali" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m11 18-6-6 6-6" /></svg>Beranda</a>
+    <a class="logo" href="index.html" aria-label="PilahSampah, ke Beranda"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</a>
+    <div class="app-bilah__tengah">
+      <div class="model-pills" role="group" aria-label="Pilih model">
+        <button type="button" class="model-pill is-active" data-model-opt="ensemble" aria-pressed="true">Gabungan</button>
+        <button type="button" class="model-pill" data-model-opt="efficientnetb0" aria-pressed="false">EfficientNetB0</button>
+        <button type="button" class="model-pill" data-model-opt="mobilenetv2" aria-pressed="false">MobileNetV2</button>
+      </div>
+    </div>
+    <div class="app-bilah__kanan">
+      <nav class="app-tautan" aria-label="Halaman lain"><a href="dataset.html">Dataset</a><a href="evaluasi.html">Evaluasi</a><a href="panduan.html">Panduan</a></nav>
+      <label class="btn-app" for="file-input">Unggah foto</label>
+    </div>
+  </header>
+
+  <main id="isi" class="app-utama jendela-aplikasi">
+    <h1 class="sr-only">Klasifikasi foto sampah</h1>
+    <div class="app-grid">
+      <!-- Kiri: sumber foto, panggung, peta fokus -->
+      <section class="app-kolom" aria-label="Foto yang dianalisis">
+        <div class="sumber-baris">
+          <div class="seg-tabs" role="tablist" aria-label="Pilih sumber foto">
+            <button type="button" class="seg-tab is-active" role="tab" aria-selected="true" data-source-tab="upload">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+              Unggah
+            </button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-source-tab="camera">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+              Kamera
+            </button>
+          </div>
+          <div class="app-telemetri">
+            <span>Model <strong id="top-model-name">—</strong></span>
+            <span>Akurasi uji <strong id="top-model-acc" class="mono">—</strong></span>
+            <span>Waktu <strong id="top-latency" class="mono">— ms</strong></span>
+          </div>
+        </div>
+
+        <div id="pane-upload">
+          <div id="dropzone" class="dropzone">
+            <div class="dropzone-copy">
+              <span class="dropzone-title">Tarik foto sampah ke sini, atau tempel dengan Ctrl+V</span>
+              <span class="dropzone-sub">Fotonya diproses di browser kamu dan tidak diunggah ke server.</span>
+            </div>
+            <input id="file-input" class="sr-only" type="file" accept="image/*" />
+            <button type="button" id="btn-browse" class="btn-app">Pilih foto</button>
+          </div>
+        </div>
+
+        <div id="pane-camera" class="camera-box is-hidden">
+          <div class="camera-stage">
+            <video id="camera-video" class="is-hidden" playsinline muted></video>
+            <p id="camera-placeholder" class="camera-placeholder">Tekan "Nyalakan kamera" untuk memotret sampah secara langsung.</p>
+          </div>
+          <div class="camera-actions">
+            <button type="button" id="btn-cam-start" class="btn-app">Nyalakan kamera</button>
+            <button type="button" id="btn-cam-capture" class="btn-app is-hidden">Ambil foto</button>
+            <button type="button" id="btn-cam-stop" class="btn-app btn-app--garis is-hidden">Matikan kamera</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <span class="stage-corner tl" aria-hidden="true"></span>
+          <span class="stage-corner tr" aria-hidden="true"></span>
+          <span class="stage-corner bl" aria-hidden="true"></span>
+          <span class="stage-corner br" aria-hidden="true"></span>
+          <span id="stage-tag-overlay" class="stage-tag-overlay is-hidden">—</span>
+          <canvas id="preview-canvas" class="is-hidden" aria-label="Pratinjau foto yang dianalisis"></canvas>
+          <canvas id="cam-canvas" class="is-hidden" aria-hidden="true"></canvas>
+          <p id="preview-empty" class="stage-empty">Memuat foto contoh…</p>
+        </div>
+
+        <div class="stage-meta-strip mono">
+          <span id="meta-source">Sumber: —</span>
+          <span>224 × 224 piksel</span>
+          <span id="meta-infer">Inferensi: — ms</span>
+        </div>
+
+        <div class="xai-bar">
+          <label class="xai-check-label" for="xai-toggle">
+            <input type="checkbox" id="xai-toggle" checked />
+            <span>Tampilkan peta fokus (CAM)</span>
+          </label>
+          <label class="xai-slider-group" for="xai-opacity">
+            <span>Opasitas</span>
+            <input type="range" id="xai-opacity" min="15" max="95" value="60" />
+            <span id="xai-opacity-val" class="mono">60%</span>
+          </label>
+        </div>
+        <p id="xai-caption" class="xai-caption">Peta fokus aktif</p>
+      </section>
+
+      <!-- Kanan: hasil -->
+      <section class="panel-hasil" aria-label="Hasil klasifikasi" aria-live="polite">
+        <div class="panel-hasil__kepala"><span>Hasil klasifikasi</span></div>
+
+        <div id="result-empty" class="prediction-banner">
+          <div class="pred-left">
+            <span class="pred-class-name">Belum ada foto</span>
+            <span class="pred-action-line">Pilih contoh di bawah, unggah fotomu, atau nyalakan kamera. Hasil tebakan, tong yang tepat, dan cara membuangnya akan muncul di sini.</span>
+          </div>
+        </div>
+
+        <div id="result-content" class="is-hidden" style="display:grid;gap:22px;">
+          <div id="prediction-banner" class="prediction-banner">
+            <div class="pred-left">
+              <div class="pred-head-line">
+                <h2 id="res-class-id" class="pred-class-name">—</h2>
+                <span id="res-confidence" class="pred-score-big">—</span>
+              </div>
+              <div class="pred-title-row">
+                <div id="res-badges" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="res-bin-visual" class="pred-bin-visual" aria-label="Ilustrasi tong sampah yang disarankan"></div>
+          <span id="res-action-line" class="pred-action-line">—</span>
+
+          <div>
+            <div class="blok-judul"><span>Lima tebakan teratas</span><small>Klik baris untuk melihat peta fokusnya</small></div>
+            <div id="prob-list" class="conf-list"></div>
+          </div>
+
+          <div id="ensemble-compare" class="ensemble-strip is-hidden">
+            <div class="ensemble-mini">
+              <span style="color:var(--ink-muted);font-weight:600;">MobileNetV2</span>
+              <span class="ensemble-val"><strong id="cmp-mob-pred">—</strong><span id="cmp-mob-conf" class="mono" style="color:var(--gold-bright);">—</span></span>
+            </div>
+            <div class="ensemble-mini">
+              <span style="color:var(--ink-muted);font-weight:600;">EfficientNetB0</span>
+              <span class="ensemble-val"><strong id="cmp-eff-pred">—</strong><span id="cmp-eff-conf" class="mono" style="color:var(--gold-bright);">—</span></span>
+            </div>
+          </div>
+
+          <div class="breakdown-box">
+            <span class="breakdown-title">Sebelum dibuang</span>
+            <ul id="res-advice-list" class="breakdown-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Foto contoh -->
+    <section id="samples-section" class="contoh-app" aria-labelledby="judul-contoh">
+      <div class="blok-judul"><span id="judul-contoh">Coba foto contoh</span><small>Dua foto untuk tiap jenis</small></div>
+      <div id="samples-grid" class="samples-grid"></div>
+    </section>
+  </main>
+
+  <script id="tfjs-script" async src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script defer src="js/waste-data.js?v=8"></script>
+  <script defer src="js/classifier.js?v=3"></script>
+  <script defer src="js/tampilan.js?v=2"></script>
+  <script defer src="js/main.js?v=43"></script>
+</body>
+
+</html>

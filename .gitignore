@@ -1,0 +1,16 @@
+# Model Keras besar (simpan terpisah, mis. Google Drive / Git LFS)
+models/*.keras
+
+# Arsip
+*.zip
+arsip/
+
+# Python / notebook
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
