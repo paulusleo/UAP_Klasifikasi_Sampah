@@ -22,9 +22,19 @@ Model gabungan (ensemble) mencapai **akurasi 93.69%** dan **F1-macro 93.10%** pa
 
 ## Tentang proyek
 
-Memilah sampah sering membingungkan: kardus basah masuk mana, baterai boleh dicampur atau tidak, botol kaca dan plastik dipisah atau tidak. PilahSampah membantu dengan cara sederhana: **ambil foto, lalu lihat hasilnya.**
+### Latar belakang
 
-Yang bisa dilakukan di website:
+Memilah sampah sering membingungkan: kardus basah masuk mana, baterai boleh dicampur atau tidak, botol kaca dan plastik dipisah atau tidak. Kesalahan memilah membuat sampah yang sebenarnya bisa didaur ulang ikut tercampur dengan residu, dan sampah berbahaya seperti baterai bisa mencemari sampah lain. PilahSampah membantu dengan cara sederhana: **ambil foto, lalu lihat hasilnya.**
+
+### Tujuan
+
+1. Membangun model klasifikasi gambar untuk 10 jenis sampah rumah tangga dengan akurasi tinggi.
+2. Membandingkan CNN yang dilatih dari nol dengan transfer learning MobileNetV2 dan EfficientNetB0, lalu menggabungkan keduanya (ensemble) untuk hasil terbaik.
+3. Membuat tebakan model bisa dijelaskan lewat peta fokus (CAM/Grad-CAM), sehingga terlihat bagian foto yang menjadi dasar tebakan.
+4. Menyajikan model dalam website yang berjalan langsung di browser dengan TensorFlow.js, tanpa server dan tanpa mengirim foto ke mana pun.
+5. Memberi panduan tong tujuan dan cara membuang untuk setiap jenis sampah.
+
+### Fitur website
 
 - **Klasifikasi foto** dari unggahan, kamera, atau 20 foto contoh (2 per kelas).
 - **10 jenis sampah**: baterai, organik, kardus, pakaian, kaca, logam, kertas, plastik, sepatu, dan residu.
@@ -170,6 +180,17 @@ Laporan klasifikasi lengkap (presisi, recall, F1, dan support per kelas) ada di 
 
 ![Contoh tebakan yang salah](reports/figures/contoh_salah.png)
 
+### Analisis hasil
+
+1. **Transfer learning jauh lebih baik daripada CNN dari nol.** CNN dari nol hanya mencapai akurasi uji 64.11%. Kurva validasinya naik-turun tajam (antara 18.87% dan 62.37%) dan akurasi latihnya di akhir pun hanya 59.55%, jadi model ini masih *underfitting*: 8.581 foto latih belum cukup untuk mempelajari fitur visual dari awal. Dengan bobot ImageNet, MobileNetV2 tahap 1 langsung mencapai 88.53% karena fitur umum seperti tepi, tekstur, dan bentuk bisa dipakai ulang.
+2. **Fine-tuning menambah akurasi.** Membuka sebagian lapisan atas base model dengan learning rate kecil (0.00001) menaikkan akurasi MobileNetV2 dari 88.53% ke 91.57% (+3.04 poin) dan EfficientNetB0 dari 91.41% ke 93.58% (+2.17 poin). Learning rate dibuat kecil supaya bobot hasil pelatihan ImageNet tidak rusak.
+3. **EfficientNetB0 lebih akurat, MobileNetV2 lebih ringan.** EfficientNetB0 unggul 2.01 poin akurasi dan 1.91 poin F1-macro, tetapi ukurannya hampir dua kali lipat (8.37 MB dibanding 4.62 MB) dan waktu prosesnya sekitar dua kali lebih lama (327 ms dibanding 151 ms per gambar).
+4. **Ensemble memberi hasil terbaik.** Rata-rata probabilitas kedua model mencapai akurasi 93.69% dan F1-macro 93.10%. Dari 1.839 foto uji, keduanya benar pada 1.650 foto, dan ada 105 foto (71 + 34) yang hanya ditebak benar oleh salah satu model. Merata-ratakan probabilitas memperbaiki sebagian kasus itu. Seandainya selalu bisa memilih model yang benar, batas atasnya 1.755 / 1.839 = 95.43%, jadi masih ada ruang untuk metode penggabungan yang lebih baik.
+5. **Kelas yang mudah dan yang sulit.** Sepatu (F1 99.08%), pakaian (98.77%), dan baterai (98.21%) paling mudah karena bentuknya khas. Residu paling sulit (82.35%), karena jumlah fotonya paling sedikit (453, hanya 68 untuk uji) dan isinya sangat beragam. Kertas, plastik, logam, dan kaca juga lebih sulit karena mirip secara visual. Kardus dan kertas saling tertukar 14 + 10 kali, kaca dan plastik 14 + 11 kali (sama-sama bening), dan kaca dikira logam 8 kali (sama-sama mengilap).
+6. **Overfitting masih ringan.** Di akhir pelatihan, akurasi latih dan validasi MobileNetV2 adalah 95.89% dan 92.33% (selisih 3.56 poin), sedangkan EfficientNetB0 96.47% dan 93.58% (selisih 2.89 poin). Loss validasi juga stabil (0.25 dan 0.18). Akurasi uji yang hampir sama dengan akurasi validasi menunjukkan model bisa menangani foto baru dengan baik.
+
+**Yang bisa dikembangkan:** menambah foto residu agar kelasnya lebih seimbang, augmentasi yang lebih kuat untuk kaca dan plastik, mencoba model yang lebih besar seperti EfficientNetB3, dan test-time augmentation.
+
 ## Cara menjalankan
 
 ### Lewat browser (online)
@@ -187,6 +208,31 @@ python -m http.server 8000 --directory docs
 ```
 
 Lalu buka **http://localhost:8000** di browser (Chrome, Edge, atau Firefox versi terbaru). Koneksi internet tetap dibutuhkan untuk memuat TensorFlow.js, Chart.js, dan font dari CDN.
+
+Kalau memakai **PDM** (Python Dependency Manager), perintahnya sudah disiapkan di `pyproject.toml`:
+
+```bash
+pdm install       # memasang dependensi Python (TensorFlow, Keras, dan lainnya)
+pdm run web       # menjalankan website di http://localhost:8000
+```
+
+### Dependensi untuk memuat atau melatih ulang model
+
+Website tidak membutuhkan paket Python apa pun. Dependensi di bawah ini hanya dibutuhkan untuk membuka model Keras di folder `models/`, mengevaluasi ulang, atau mengonversi model ke TensorFlow.js:
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows (Linux/Mac: source .venv/bin/activate)
+pip install -r requirements.txt
+```
+
+Isi `requirements.txt`: TensorFlow, Keras 3.15.1 (versi yang dipakai saat menyimpan model), numpy, pandas, scikit-learn, matplotlib, dan joblib. TensorFlow.js converter (`tensorflowjs`) bersifat opsional, hanya untuk mengonversi model ke TensorFlow.js (di PDM: `pdm install -G konversi`). Contoh memuat model:
+
+```python
+import keras
+model = keras.models.load_model("models/efficientnetb0.keras")
+model.summary()
+```
 
 ### Cara memakai halaman Klasifikasi
 
@@ -223,11 +269,16 @@ UAP_Klasifikasi_Sampah/
 │   ├── results.md             # tabel hasil pelatihan
 │   ├── classification_report_*.txt
 │   └── figures/               # grafik hasil pelatihan dan evaluasi
+├── models/                    # model Keras hasil pelatihan
+│   ├── mobilenetv2.keras
+│   └── efficientnetb0.keras
 ├── data_split/split.csv       # pembagian latih/validasi/uji per file
-└── screenshots/               # tangkapan layar untuk README ini
+├── screenshots/               # tangkapan layar untuk README ini
+├── requirements.txt           # dependensi Python (pip)
+└── pyproject.toml             # dependensi dan perintah untuk PDM
 ```
 
-Model Keras asli (`.keras`) tidak diunggah karena ukurannya besar. Yang disertakan adalah versi TensorFlow.js di `docs/models/`, yang dipakai langsung oleh website.
+Model Keras asli (`models/*.keras`, Keras 3.15.1) disertakan untuk evaluasi ulang. Versi TensorFlow.js di `docs/models/` adalah hasil konversinya, yang dipakai langsung oleh website.
 
 ## Teknologi
 

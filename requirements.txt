@@ -1,0 +1,12 @@
+# Dependensi Python untuk memuat, mengevaluasi, atau melatih ulang model.
+# Website di folder docs/ tidak membutuhkan paket apa pun.
+tensorflow
+keras==3.15.1
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
+
+# Opsional, hanya untuk mengonversi model .keras ke TensorFlow.js:
+# tensorflowjs

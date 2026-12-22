@@ -1,0 +1,25 @@
+[project]
+name = "pilahsampah"
+version = "1.0.0"
+description = "Klasifikasi foto sampah 10 kelas dengan MobileNetV2, EfficientNetB0, dan TensorFlow.js"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "tensorflow",
+    "keras==3.15.1",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "joblib",
+]
+
+[project.optional-dependencies]
+# pdm install -G konversi
+konversi = ["tensorflowjs"]
+
+[tool.pdm]
+distribution = false
+
+[tool.pdm.scripts]
+web = "python -m http.server 8000 --directory docs"
