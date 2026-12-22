@@ -82,6 +82,8 @@ Jumlah gambar tidak seimbang (pakaian 1.892, residu hanya 453), jadi pelatihan m
 
 ## Metode
 
+Seluruh proses pelatihan ada di notebook [`notebooks/PilahSampah_Training.ipynb`](notebooks/PilahSampah_Training.ipynb), dijalankan di **Google Colab (GPU T4)** dengan **TensorFlow 2.21.0** dan **Keras 3.15.1**. Urutannya: unduh dataset, cek dan bersihkan data, EDA, bagi data, augmentasi, class weight, latih enam skenario, evaluasi, ensemble, analisis kesalahan, Grad-CAM, lalu konversi model ke TensorFlow.js.
+
 Enam skenario dilatih dan dibandingkan. Model terbaik dipilih berdasarkan **F1-macro pada data validasi**.
 
 | No | Skenario | Cara pelatihan |
@@ -93,7 +95,19 @@ Enam skenario dilatih dan dibandingkan. Model terbaik dipilih berdasarkan **F1-m
 | 5 | EfficientNetB0 + fine-tuning | lanjutan skenario 4, blok 6 ke atas ikut dilatih, 15 epoch, learning rate 0.00001 |
 | 6 | Ensemble 3 + 5 | rata-rata probabilitas skenario 3 dan 5 |
 
-Pengaturan lain: batch size 32, augmentasi gambar saat latihan, dan class weight seperti di atas. Contoh hasil augmentasi:
+Detail pengaturan:
+
+| Bagian | Pengaturan |
+|---|---|
+| Arsitektur kepala | base model → GlobalAveragePooling → Dropout 0.3 → Dense 10 kelas (softmax) |
+| Batas fine-tuning | MobileNetV2 mulai `block_13_expand`, EfficientNetB0 mulai `block6a_expand_conv` |
+| Optimizer dan loss | Adam, sparse categorical crossentropy |
+| Callback | EarlyStopping (pantau `val_loss`, kembalikan bobot terbaik) dan ReduceLROnPlateau (faktor 0.3) |
+| Batch size dan seed | 32 dan 42 |
+| Augmentasi (saat latihan saja) | flip horizontal, rotasi 8%, zoom 15%, kontras 15%, kecerahan 10% |
+| Penyeimbang kelas | class weight `balanced` seperti di atas |
+
+Augmentasi dilakukan *on-the-fly* di dalam model saat latihan, jadi tidak ada file gambar baru yang dibuat dan jumlah data asli tetap 12.259. Contoh hasil augmentasi:
 
 ![Contoh augmentasi](reports/figures/contoh_augmentasi.png)
 
@@ -226,7 +240,7 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Isi `requirements.txt`: TensorFlow, Keras 3.15.1 (versi yang dipakai saat menyimpan model), numpy, pandas, scikit-learn, matplotlib, dan joblib. TensorFlow.js converter (`tensorflowjs`) bersifat opsional, hanya untuk mengonversi model ke TensorFlow.js (di PDM: `pdm install -G konversi`). Contoh memuat model:
+Isi `requirements.txt`: TensorFlow 2.21.0 dan Keras 3.15.1 (versi yang dipakai di notebook pelatihan), numpy, pandas, scikit-learn, matplotlib, Pillow, joblib, dan kagglehub. TensorFlow.js converter (`tensorflowjs`) bersifat opsional, hanya untuk mengonversi model ke TensorFlow.js (versi 4.22.0; di PDM: `pdm install -G konversi`). Contoh memuat model:
 
 ```python
 import keras
@@ -241,6 +255,15 @@ model.summary()
 3. Lihat hasilnya: jenis sampah, tingkat keyakinan, tong tujuan, lima tebakan teratas, dan cara membuangnya.
 4. Nyalakan **Peta fokus (CAM)** untuk melihat bagian foto yang diperhatikan model, dan geser opasitasnya bila perlu.
 5. Ganti model lewat tombol **Gabungan / EfficientNetB0 / MobileNetV2** di bagian atas.
+
+### Melatih ulang model di Google Colab
+
+1. Buka notebook di Colab: [PilahSampah_Training.ipynb di Google Colab](https://colab.research.google.com/github/paulusleo/UAP_Klasifikasi_Sampah/blob/main/notebooks/PilahSampah_Training.ipynb)
+2. Pilih **Runtime → Change runtime type → T4 GPU**.
+3. Pilih **Runtime → Run all**. Dataset diunduh otomatis dari Kaggle lewat `kagglehub`, dan `tensorflowjs` dipasang otomatis untuk konversi model.
+4. Di akhir, notebook membuat `hasil_pilahsampah.zip` berisi model TF.js, `metrics.json`, foto contoh, dan grafik untuk folder `docs/` dan `reports/`.
+
+Waktu latih ketiga arsitektur (CNN dari nol, MobileNetV2, EfficientNetB0) totalnya sekitar 39 menit di GPU T4, belum termasuk mengunduh data dan evaluasi.
 
 ## Struktur folder
 
@@ -269,6 +292,8 @@ UAP_Klasifikasi_Sampah/
 │   ├── results.md             # tabel hasil pelatihan
 │   ├── classification_report_*.txt
 │   └── figures/               # grafik hasil pelatihan dan evaluasi
+├── notebooks/
+│   └── PilahSampah_Training.ipynb   # notebook pelatihan (Google Colab, GPU T4)
 ├── models/                    # model Keras hasil pelatihan
 │   ├── mobilenetv2.keras
 │   └── efficientnetb0.keras
@@ -282,7 +307,7 @@ Model Keras asli (`models/*.keras`, Keras 3.15.1) disertakan untuk evaluasi ulan
 
 ## Teknologi
 
-- **Pelatihan:** Python, TensorFlow/Keras (MobileNetV2 dan EfficientNetB0 dengan bobot ImageNet), GPU
+- **Pelatihan:** Google Colab (GPU T4), Python, TensorFlow 2.21.0, Keras 3.15.1 (MobileNetV2 dan EfficientNetB0 dengan bobot ImageNet), scikit-learn, pandas, Pillow, kagglehub
 - **Website:** HTML, CSS, dan JavaScript tanpa build step
 - **Inferensi di browser:** TensorFlow.js 4.22.0
 - **Grafik:** Chart.js 4.4.7

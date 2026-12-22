@@ -5,18 +5,20 @@ description = "Klasifikasi foto sampah 10 kelas dengan MobileNetV2, EfficientNet
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "tensorflow",
+    "tensorflow==2.21.0",
     "keras==3.15.1",
     "numpy",
     "pandas",
     "scikit-learn",
     "matplotlib",
+    "pillow",
     "joblib",
+    "kagglehub",
 ]
 
 [project.optional-dependencies]
 # pdm install -G konversi
-konversi = ["tensorflowjs"]
+konversi = ["tensorflowjs==4.22.0"]
 
 [tool.pdm]
 distribution = false

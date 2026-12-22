@@ -1,12 +1,16 @@
 # Dependensi Python untuk memuat, mengevaluasi, atau melatih ulang model.
+# Versi TensorFlow dan Keras sama dengan yang dipakai di notebook pelatihan (Google Colab, GPU T4).
 # Website di folder docs/ tidak membutuhkan paket apa pun.
-tensorflow
+tensorflow==2.21.0
 keras==3.15.1
 numpy
 pandas
 scikit-learn
 matplotlib
+pillow
 joblib
+kagglehub
 
-# Opsional, hanya untuk mengonversi model .keras ke TensorFlow.js:
-# tensorflowjs
+# Opsional, hanya untuk mengonversi model .keras ke TensorFlow.js
+# (di notebook dipasang dengan: pip install --no-deps tensorflowjs==4.22.0):
+# tensorflowjs==4.22.0
