@@ -265,6 +265,14 @@ model.summary()
 
 Waktu latih ketiga arsitektur (CNN dari nol, MobileNetV2, EfficientNetB0) totalnya sekitar 39 menit di GPU T4, belum termasuk mengunduh data dan evaluasi.
 
+### Deploy ke GitHub Pages
+
+Website di-deploy sebagai situs statis di **GitHub Pages** (TensorFlow.js + custom web), sehingga tidak butuh server. Isi folder `docs/` dipublikasikan lewat cabang `gh-pages` ke https://paulusleo.github.io/UAP_Klasifikasi_Sampah/. Setelah mengubah isi `docs/` dan melakukan push ke `main`, perbarui situs dengan:
+
+```bash
+git subtree push --prefix docs origin gh-pages
+```
+
 ## Struktur folder
 
 ```
