@@ -671,12 +671,70 @@
     stage.classList.add('is-animating');
   }
 
+  // Tong 3D yang sama dengan layar pembuka (js/tong-klasifikasi.js), dimuat saat hasil pertama keluar.
+  // Selama dimuat, atau bila WebGL/Three.js tidak tersedia, deretan tong SVG di bawah tetap dipakai.
+  let tong3D = null;
+  let tong3DJanji = null;
+  let tongTerakhir = null;
+  const tanpaGerakTong = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function salinFotoPratinjau() {
+    const sumber = document.getElementById('preview-canvas');
+    if (!sumber || !sumber.width || !sumber.height) return null;
+    const salinan = document.createElement('canvas');
+    salinan.width = sumber.width;
+    salinan.height = sumber.height;
+    salinan.getContext('2d').drawImage(sumber, 0, 0);
+    return salinan;
+  }
+
+  function metaTongHtml(s) {
+    return `
+      <div class="pred-bin-meta">
+        <div class="pred-bin-name" style="--warna:${(WARNA_TONG[s.id] || WARNA_TONG.residu)[0]};">${s.name}</div>
+        <div class="pred-bin-sub">${s.sub}</div>
+      </div>`;
+  }
+
+  function pakaiTong3D(binBox) {
+    if (tong3DJanji) return tong3DJanji;
+    tong3DJanji = import(new URL('js/tong-klasifikasi.js?v=2', document.baseURI).href)
+      .then(async (modul) => {
+        if (!modul.dukung()) return null;
+        const svgLama = binBox.innerHTML;
+        binBox.innerHTML = `<div class="bin-3d" title="Klik untuk memutar ulang animasi"></div>${metaTongHtml(tongTerakhir.s)}`;
+        try {
+          const panggung = await modul.pasang(binBox.querySelector('.bin-3d'), { kurangiGerak: tanpaGerakTong });
+          tong3D = panggung;
+          const terbaru = tongTerakhir;
+          binBox.querySelector('.pred-bin-meta').outerHTML = metaTongHtml(terbaru.s);
+          panggung.tampilkan(terbaru.s.id, terbaru.foto, terbaru.animasi);
+          return panggung;
+        } catch (galat) {
+          binBox.innerHTML = svgLama;
+          throw galat;
+        }
+      })
+      .catch((galat) => {
+        console.warn('Tong 3D tidak bisa dimuat, memakai tong SVG.', galat);
+        return null;
+      });
+    return tong3DJanji;
+  }
+
   function renderBinVisual(classId, animateDrop = true) {
     const binBox = document.getElementById('res-bin-visual');
     const banner = document.getElementById('prediction-banner');
     if (!binBox) return;
 
     const s = getBinVisualSpec(classId);
+    tongTerakhir = { s, foto: salinFotoPratinjau(), animasi: animateDrop };
+    if (tong3D) {
+      const meta = binBox.querySelector('.pred-bin-meta');
+      if (meta) meta.outerHTML = metaTongHtml(s);
+      tong3D.tampilkan(s.id, tongTerakhir.foto, animateDrop);
+      return;
+    }
     binAnimCounter += 1;
     const wasteMarkup = getFallingWasteSvg(classId);
 
@@ -758,6 +816,7 @@
         }, 420);
       }
     }
+    if (!tong3DJanji) pakaiTong3D(binBox);
   }
 
   function renderPredictionResult(result, logToHistory = true, animateBin = true) {

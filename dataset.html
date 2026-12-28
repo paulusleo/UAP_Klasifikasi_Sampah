@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=108" />
+  <link rel="stylesheet" href="css/styles.css?v=124" />
 </head>
 
 <body data-page="dataset">
@@ -37,6 +37,29 @@
         <a class="tombol" href="klasifikasi.html"><span class="tombol__panah" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span><span class="tombol__pil"><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__lapis"></span><span class="tombol__teks">Coba dengan fotomu</span></span></a>
       </div>
     </header>
+
+    <!-- galeri foto berputar (pola beranda gosparrow.ca); foto ilustrasi dari Unsplash (Unsplash License) -->
+    <section class="orbit" aria-labelledby="judul-orbit">
+      <div class="orbit__panggung" data-orbit>
+        <h2 class="orbit__judul" id="judul-orbit">
+          <span class="orbit__angka"><span class="orbit__angka-isi" data-metric="dataset.cleaning.final_images" data-format="ribu">—</span></span>
+          <span class="orbit__ket">foto sampah rumah tangga dalam sepuluh jenis</span>
+        </h2>
+        <ul class="orbit__daftar">
+          <li class="orbit__kartu" style="--warna: var(--jerami)"><img src="img/dataset/glass.webp" alt="Botol kaca hijau bertumpuk" width="480" height="600" decoding="async"><span class="orbit__label"><b>Kaca</b><span><span data-metric="dataset.per_class.glass" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--langit)"><img src="img/dataset/cardboard.webp" alt="Tumpukan kardus cokelat" width="480" height="600" decoding="async"><span class="orbit__label"><b>Kardus</b><span><span data-metric="dataset.per_class.cardboard" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--bata)"><img src="img/dataset/battery.webp" alt="Tumpukan baterai bekas" width="480" height="600" decoding="async"><span class="orbit__label"><b>Baterai</b><span><span data-metric="dataset.per_class.battery" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--tanah)"><img src="img/dataset/clothes.webp" alt="Tumpukan sweter terlipat" width="480" height="600" decoding="async"><span class="orbit__label"><b>Pakaian</b><span><span data-metric="dataset.per_class.clothes" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--jerami)"><img src="img/dataset/plastic.webp" alt="Botol plastik di atas daun kering" width="480" height="600" decoding="async"><span class="orbit__label"><b>Plastik</b><span><span data-metric="dataset.per_class.plastic" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--daun)"><img src="img/dataset/biological.webp" alt="Dua pisang yang sudah terlalu matang" width="480" height="600" decoding="async"><span class="orbit__label"><b>Organik</b><span><span data-metric="dataset.per_class.biological" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--langit)"><img src="img/dataset/paper.webp" alt="Ikatan koran bekas" width="480" height="600" decoding="async"><span class="orbit__label"><b>Kertas</b><span><span data-metric="dataset.per_class.paper" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--tanah)"><img src="img/dataset/shoes.webp" alt="Sepasang sepatu kets bekas" width="480" height="600" decoding="async"><span class="orbit__label"><b>Sepatu</b><span><span data-metric="dataset.per_class.shoes" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--jerami)"><img src="img/dataset/metal.webp" alt="Kaleng minuman yang sudah penyok" width="480" height="600" decoding="async"><span class="orbit__label"><b>Logam</b><span><span data-metric="dataset.per_class.metal" data-format="ribu">—</span> foto</span></span></li>
+          <li class="orbit__kartu" style="--warna: var(--batu)"><img src="img/dataset/trash.webp" alt="Tong sampah penuh gelas kopi dan plastik" width="480" height="600" decoding="async"><span class="orbit__label"><b>Residu</b><span><span data-metric="dataset.per_class.trash" data-format="ribu">—</span> foto</span></span></li>
+        </ul>
+      </div>
+      <p class="orbit__catatan">Foto di lingkaran ini ilustrasi dari Unsplash, bukan foto dari dataset. Foto oleh John Cameron, Nastia Petruk, Kadarius Seegars, Katya Azimova, Nicolas Horn, Evgeny Karchevsky, Fabien Barral, Erik Mclean, Sophia Kunkel, dan the blowup.</p>
+    </section>
 
     <section class="fakta" aria-label="Ringkasan dataset" data-muncul>
       <article><span class="kpi-label">Foto setelah dicek</span><span id="ds-total" class="kpi-value">—</span><span class="kpi-note">Tanpa file rusak dan foto kembar</span></article>
@@ -102,8 +125,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <script defer src="js/waste-data.js?v=8"></script>
   <script defer src="js/evaluation.js?v=27"></script>
-  <script defer src="js/tampilan.js?v=2"></script>
-  <script defer src="js/main.js?v=43"></script>
+  <script defer src="js/tampilan.js?v=60"></script>
+  <script defer src="js/main.js?v=45"></script>
 </body>
 
 </html>
