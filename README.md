@@ -234,6 +234,17 @@ pdm install       # memasang dependensi Python (TensorFlow, Keras, dan lainnya)
 pdm run web       # menjalankan website di http://localhost:8000
 ```
 
+### Versi Streamlit
+
+Website yang sama juga bisa dijalankan sebagai aplikasi **Streamlit** (`streamlit_app/`). Aplikasi ini menyajikan isi `docs/` lewat fitur berkas statis Streamlit dan menampilkannya memenuhi layar, jadi tampilannya sama persis. Klasifikasi tetap berjalan di browser pengunjung dengan TensorFlow.js, sehingga server hanya butuh Streamlit, tanpa TensorFlow.
+
+```bash
+pip install -r streamlit_app/requirements.txt
+streamlit run streamlit_app/streamlit_app.py
+```
+
+Jalankan dari akar repo, lalu buka **http://localhost:8501**. Dengan PDM: `pdm install -G streamlit` lalu `pdm run streamlit`.
+
 ### Dependensi untuk memuat atau melatih ulang model
 
 Website tidak membutuhkan paket Python apa pun. Dependensi di bawah ini hanya dibutuhkan untuk membuka model Keras di folder `models/`, mengevaluasi ulang, atau mengonversi model ke TensorFlow.js:
@@ -277,6 +288,14 @@ Website di-deploy sebagai situs statis di **GitHub Pages** (TensorFlow.js + cust
 git subtree push --prefix docs origin gh-pages
 ```
 
+### Deploy ke Streamlit Community Cloud
+
+1. Masuk ke **https://share.streamlit.io** dengan akun GitHub.
+2. Pilih **Create app**, lalu isi repo `paulusleo/UAP_Klasifikasi_Sampah`, cabang `main`, dan *main file path* `streamlit_app/streamlit_app.py`.
+3. Pilih **Deploy**. Pengaturan dibaca dari `.streamlit/config.toml` (berkas statis dinyalakan), dan dependensi dari `streamlit_app/requirements.txt` (hanya Streamlit).
+
+Aplikasi di Streamlit Community Cloud tertidur bila 12 jam tidak dikunjungi, jadi buka tautannya dulu sebelum demo. Tautan GitHub Pages tidak pernah tertidur.
+
 ## Struktur folder
 
 ```
@@ -306,6 +325,10 @@ UAP_Klasifikasi_Sampah/
 │   └── figures/               # grafik hasil pelatihan dan evaluasi
 ├── notebooks/
 │   └── PilahSampah_Training.ipynb   # notebook pelatihan (Google Colab, GPU T4)
+├── streamlit_app/             # versi Streamlit (menampilkan isi docs/)
+│   ├── streamlit_app.py
+│   └── requirements.txt       # hanya Streamlit
+├── .streamlit/config.toml     # pengaturan Streamlit (berkas statis dinyalakan)
 ├── models/                    # model Keras hasil pelatihan
 │   ├── mobilenetv2.keras
 │   └── efficientnetb0.keras

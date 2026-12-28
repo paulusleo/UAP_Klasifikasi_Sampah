@@ -19,9 +19,12 @@ dependencies = [
 [project.optional-dependencies]
 # pdm install -G konversi
 konversi = ["tensorflowjs==4.22.0"]
+# pdm install -G streamlit
+streamlit = ["streamlit>=1.65,<2"]
 
 [tool.pdm]
 distribution = false
 
 [tool.pdm.scripts]
 web = "python -m http.server 8000 --directory docs"
+streamlit = "streamlit run streamlit_app/streamlit_app.py"

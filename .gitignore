@@ -12,3 +12,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# salinan website untuk versi Streamlit (dibuat otomatis saat aplikasi jalan)
+streamlit_app/static/*
+!streamlit_app/static/.gitkeep

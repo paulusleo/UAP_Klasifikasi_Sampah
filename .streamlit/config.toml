@@ -1,0 +1,18 @@
+# Konfigurasi versi Streamlit (streamlit_app/). Streamlit Community Cloud hanya membaca berkas ini
+# di akar repo, dan menjalankan aplikasi dari akar repo.
+
+[server]
+# website di docs/ disajikan lewat berkas statis Streamlit pada alamat app/static/
+enableStaticServing = true
+
+[client]
+# pengunjung tidak perlu menu pengembang Streamlit
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+# warna latar sebentar sebelum website tampil, sama dengan langit malam layar pembuka
+base = "dark"
+backgroundColor = "#121815"

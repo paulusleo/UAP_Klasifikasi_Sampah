@@ -1,0 +1,3 @@
+# Versi Streamlit dari PilahSampah hanya butuh Streamlit: klasifikasi berjalan di browser
+# pengunjung dengan TensorFlow.js, jadi TensorFlow tidak dipasang di server.
+streamlit>=1.65,<2
