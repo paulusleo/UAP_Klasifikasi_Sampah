@@ -11,19 +11,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="css/styles.css?v=108" />
+  <link rel="stylesheet" href="css/styles.css?v=124" />
   <link rel="preload" as="image" href="samples/plastic_1.jpg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 
 <body data-page="beranda">
   <a class="lewati" href="#isi">Langsung ke isi</a>
 
-  <div class="pembuka" id="pembuka" aria-hidden="true">
-    <div class="pembuka__kotak">
-      <i class="titik"></i><i class="titik"></i><i class="titik"></i><i class="titik"></i>
-      <span class="logo__tanda"><i></i><i></i><i></i><i></i><i></i></span>
+  <div class="pembuka" id="pembuka" role="dialog" aria-modal="true" aria-label="Pembuka PilahSampah: gulir untuk masuk" tabindex="-1">
+    <canvas class="pembuka__kanvas" aria-hidden="true"></canvas>
+    <div class="pembuka__atas">
+      <span class="logo pembuka__logo"><span class="logo__tanda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>PilahSampah</span>
+      <div class="pembuka__kanan">
+        <button type="button" class="pembuka__suara" data-suara aria-pressed="false"><span class="pembuka__bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Suara</button>
+        <button type="button" class="pembuka__lewati" data-lewati>Lewati</button>
+      </div>
     </div>
-    <span class="pembuka__angka">000 %</span>
+    <div class="pembuka__suasana" role="group" aria-label="Suasana rumah">
+      <button type="button" data-suasana="malam" aria-pressed="true">Malam</button>
+      <button type="button" data-suasana="siang" aria-pressed="false">Siang</button>
+    </div>
+    <span class="pembuka__muat" aria-hidden="true"></span>
+    <p class="pembuka__status" aria-live="polite"></p>
   </div>
 
   <header class="nav">
@@ -52,6 +63,7 @@
   <main id="isi">
     <!-- Hero -->
     <section class="hero wadah">
+      <button type="button" class="kembali-rumah" data-kembali-rumah hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>Kembali ke rumah</button>
       <div class="hero__kepala">
         <h1 class="hero__judul judul-besar">
           <span class="sr-only">Tong mana untuk sampahmu?</span>
@@ -129,7 +141,7 @@
           <button type="button" class="langkah" role="tab" id="tab-langkah-2" aria-controls="panel-langkah-2"><span class="langkah__atas"><span class="langkah__no">2/3</span><span class="langkah__judul">Model menebak jenisnya</span></span><span class="langkah__isi">Dua model menebak, lalu jawabannya digabung. Peta fokus menunjukkan bagian foto yang paling diperhatikan.</span></button>
           <button type="button" class="langkah" role="tab" id="tab-langkah-3" aria-controls="panel-langkah-3"><span class="langkah__atas"><span class="langkah__no">3/3</span><span class="langkah__judul">Buang ke tong yang tepat</span></span><span class="langkah__isi">Setiap jenis punya tong dan cara penanganan sendiri. Baterai, misalnya, harus dipisah.</span></button>
         </div>
-        <div class="panggung cara__panggung">
+        <div class="panggung cara__panggung" data-gulir="0.75">
           <span class="lapisan-warna lapisan-warna--1" aria-hidden="true"></span>
           <span class="lapisan-warna lapisan-warna--2" aria-hidden="true"></span>
           <span class="lapisan-warna lapisan-warna--3" aria-hidden="true"></span>
@@ -199,27 +211,27 @@
         </div>
         <div class="tong__grid">
           <a class="kartu-tong kartu-tong--hijau" href="panduan.html?filter=organik" data-muncul>
-            <span class="kartu-tong__foto"><img src="img/tong/organik.jpg" alt="Kulit pisang dan bonggol apel" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__foto" data-gulir="0.55"><img src="img/tong/organik.jpg" alt="Kulit pisang dan bonggol apel" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
             <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong hijau</span><span class="kartu-tong__sub">Organik</span><span class="kartu-tong__ket">Sisa makanan, kulit buah, dan daun. Bisa diolah jadi kompos.</span><span class="kartu-tong__jml">1 dari 10 jenis</span></span>
           </a>
           <a class="kartu-tong kartu-tong--biru" href="panduan.html?filter=daur-ulang" data-muncul style="--tunda:0.06s">
-            <span class="kartu-tong__foto"><img src="img/tong/kertas.jpg" alt="Kardus terlipat dan koran" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__foto" data-gulir="0.55"><img src="img/tong/kertas.jpg" alt="Kardus terlipat dan koran" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
             <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong biru</span><span class="kartu-tong__sub">Kertas dan kardus</span><span class="kartu-tong__ket">Yang kering dan bersih. Lipat kardus supaya tidak makan tempat.</span><span class="kartu-tong__jml">2 dari 10 jenis</span></span>
           </a>
           <a class="kartu-tong kartu-tong--kuning" href="panduan.html?filter=daur-ulang" data-muncul style="--tunda:0.12s">
-            <span class="kartu-tong__foto"><img src="img/tong/daurulang.jpg" alt="Botol plastik, kaleng, dan stoples kaca" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__foto" data-gulir="0.55"><img src="img/tong/daurulang.jpg" alt="Botol plastik, kaleng, dan stoples kaca" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
             <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong kuning</span><span class="kartu-tong__sub">Plastik, kaca, logam</span><span class="kartu-tong__ket">Bilas dulu sebelum dibuang. Lepas tutup dan label bila bisa.</span><span class="kartu-tong__jml">3 dari 10 jenis</span></span>
           </a>
           <a class="kartu-tong kartu-tong--merah" href="panduan.html?filter=b3" data-muncul style="--tunda:0.18s">
-            <span class="kartu-tong__foto"><img src="img/tong/b3.jpg" alt="Baterai bekas" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__foto" data-gulir="0.55"><img src="img/tong/b3.jpg" alt="Baterai bekas" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
             <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong merah</span><span class="kartu-tong__sub">Bahan berbahaya</span><span class="kartu-tong__ket">Baterai dan barang beracun. Jangan dicampur sampah lain.</span><span class="kartu-tong__jml">1 dari 10 jenis</span></span>
           </a>
           <a class="kartu-tong kartu-tong--abu" href="panduan.html?filter=residu" data-muncul style="--tunda:0.24s">
-            <span class="kartu-tong__foto"><img src="img/tong/residu.jpg" alt="Bungkus makanan dan wadah styrofoam" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__foto" data-gulir="0.55"><img src="img/tong/residu.jpg" alt="Bungkus makanan dan wadah styrofoam" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
             <span class="kartu-tong__isi"><span class="kartu-tong__judul">Tong abu-abu</span><span class="kartu-tong__sub">Residu</span><span class="kartu-tong__ket">Yang tidak bisa didaur ulang, seperti bungkus berlapis foil.</span><span class="kartu-tong__jml">1 dari 10 jenis</span></span>
           </a>
           <a class="kartu-tong kartu-tong--donasi" href="panduan.html?filter=tekstil" data-muncul style="--tunda:0.3s">
-            <span class="kartu-tong__foto"><img src="img/tong/donasi.jpg" alt="Kemeja denim terlipat dan sepatu kanvas" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
+            <span class="kartu-tong__foto" data-gulir="0.55"><img src="img/tong/donasi.jpg" alt="Kemeja denim terlipat dan sepatu kanvas" loading="lazy" width="640" height="800" /><span class="kartu-tong__panah" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121614" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></span>
             <span class="kartu-tong__isi"><span class="kartu-tong__judul">Kotak donasi</span><span class="kartu-tong__sub">Pakaian dan sepatu</span><span class="kartu-tong__ket">Yang masih layak pakai lebih baik disumbangkan, bukan dibuang.</span><span class="kartu-tong__jml">2 dari 10 jenis</span></span>
           </a>
         </div>
@@ -227,7 +239,7 @@
     </section>
 
     <!-- Hasil uji -->
-    <section class="pita-gelap" id="hasil-uji" aria-labelledby="judul-uji">
+    <section class="pita-gelap" id="hasil-uji" data-gulir="0.65" aria-labelledby="judul-uji">
       <div class="wadah">
         <div class="uji__atas">
           <div data-muncul>
@@ -298,8 +310,8 @@
   </footer>
 
   <script defer src="js/waste-data.js?v=8"></script>
-  <script defer src="js/tampilan.js?v=2"></script>
-  <script defer src="js/main.js?v=43"></script>
+  <script defer src="js/tampilan.js?v=60"></script>
+  <script defer src="js/main.js?v=45"></script>
 </body>
 
 </html>
