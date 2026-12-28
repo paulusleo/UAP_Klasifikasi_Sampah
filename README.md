@@ -10,6 +10,8 @@ Model gabungan (ensemble) mencapai **akurasi 93.69%** dan **F1-macro 93.10%** pa
 
 **Coba langsung:** https://paulusleo.github.io/UAP_Klasifikasi_Sampah/
 
+**Versi Streamlit:** https://uapklasifikasisampah-bgeunq4uuhshmqub5ynz6i.streamlit.app/
+
 | Beranda | Halaman Klasifikasi |
 |---|---|
 | ![Beranda PilahSampah](screenshots/beranda.jpg) | ![Halaman Klasifikasi dengan hasil dan peta fokus](screenshots/klasifikasi.jpg) |
@@ -215,6 +217,8 @@ Laporan klasifikasi lengkap (presisi, recall, F1, dan support per kelas) ada di 
 
 Buka **https://paulusleo.github.io/UAP_Klasifikasi_Sampah/**, pilih **Coba dengan fotomu**, lalu unggah foto, nyalakan kamera, atau klik salah satu foto contoh.
 
+Versi Streamlit dengan tampilan yang sama ada di **https://uapklasifikasisampah-bgeunq4uuhshmqub5ynz6i.streamlit.app/**. Bila aplikasinya sedang tertidur, klik tombol untuk membangunkannya lalu tunggu sebentar.
+
 ### Di komputer sendiri
 
 Model TensorFlow.js tidak bisa dimuat dari file yang dibuka langsung (`file://`), jadi website perlu dijalankan lewat server lokal. Cukup Python 3, tanpa instalasi paket tambahan.
@@ -294,7 +298,7 @@ git subtree push --prefix docs origin gh-pages
 2. Pilih **Create app**, lalu isi repo `paulusleo/UAP_Klasifikasi_Sampah`, cabang `main`, dan *main file path* `streamlit_app/streamlit_app.py`.
 3. Pilih **Deploy**. Pengaturan dibaca dari `.streamlit/config.toml` (berkas statis dinyalakan), dan dependensi dari `streamlit_app/requirements.txt` (hanya Streamlit).
 
-Aplikasi di Streamlit Community Cloud tertidur bila 12 jam tidak dikunjungi, jadi buka tautannya dulu sebelum demo. Tautan GitHub Pages tidak pernah tertidur.
+Hasil deploy-nya bisa dibuka di https://uapklasifikasisampah-bgeunq4uuhshmqub5ynz6i.streamlit.app/. Aplikasi di Streamlit Community Cloud tertidur bila 12 jam tidak dikunjungi, jadi buka tautannya dulu sebelum demo. Tautan GitHub Pages tidak pernah tertidur.
 
 ## Struktur folder
 
